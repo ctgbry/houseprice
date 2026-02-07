@@ -1,0 +1,61 @@
+<div style="background-color: #121212; color: #d4af37; padding: 25px; border-radius: 12px; font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif; display: inline-block; border: 1px solid #d4af37;">
+  <span style="font-size: 1.1em; letter-spacing: 1px;">每</span>
+  
+  <select id="unitIn" style="background: #1e1e1e; color: #fff; border: 1px solid #d4af37; padding: 5px; border-radius: 4px;">
+    <option value="3.305785">坪</option>
+    <option value="0.092903">平方英尺</option>
+    <option value="1">平方公尺</option>
+    <option value="1000000">平方公里</option>
+    <option value="10000">公頃</option>
+    <option value="9699.17">甲</option>
+    <option value="969.917">分</option>
+    <option value="100">公畝</option>
+    <option value="4046.856">英畝</option>
+  </select>
+  
+  <input type="number" id="priceIn" placeholder="輸入單價" style="width: 100px; background: #1e1e1e; color: #fff; border: 1px solid #d4af37; padding: 5px; border-radius: 4px; margin: 0 5px;">
+  
+  <select id="currency" style="background: #1e1e1e; color: #fff; border: 1px solid #d4af37; padding: 5px; border-radius: 4px;">
+    <option value="4.52">人民幣 (CNY)</option>
+    <option value="0.215">日圓 (JPY)</option>
+    <option value="32.45">美金 (USD)</option>
+    <option value="1">新台幣 (TWD)</option>
+  </select>
+
+  <span style="margin: 0 10px;">就是每</span>
+
+  <select id="unitOut" style="background: #1e1e1e; color: #fff; border: 1px solid #d4af37; padding: 5px; border-radius: 4px;">
+    <option value="3.305785" selected>坪</option>
+    <option value="1">平方公尺</option>
+  </select>
+  
+  <span style="margin-left: 10px;">台幣</span>
+  <span id="result" style="font-size: 1.5em; font-weight: bold; color: #ffffff; margin: 0 5px; text-shadow: 0 0 5px #d4af37;">0</span>
+  <span>元</span>
+</div>
+
+<script>
+  const unitInEl = document.getElementById('unitIn');
+  const priceInEl = document.getElementById('priceIn');
+  const currencyEl = document.getElementById('currency');
+  const unitOutEl = document.getElementById('unitOut');
+  const resultEl = document.getElementById('result');
+
+  function calculate() {
+    const uIn = parseFloat(unitInEl.value);
+    const price = parseFloat(priceInEl.value) || 0;
+    const rate = parseFloat(currencyEl.value);
+    const uOut = parseFloat(unitOutEl.value);
+
+    // 邏輯：(外幣單價 * 匯率) = 台幣/每原始單位
+    // (台幣/每原始單位) / 原始單位平方米 * 目標單位平方米 = 最終台幣單價
+    const finalPrice = (price * rate / uIn) * uOut;
+    
+    // 格式化數字，加上千分位並無條件進位到整數
+    resultEl.innerText = Math.round(finalPrice).toLocaleString();
+  }
+
+  [unitInEl, priceInEl, currencyEl, unitOutEl].forEach(el => {
+    el.addEventListener('input', calculate);
+  });
+</script>
